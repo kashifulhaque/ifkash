@@ -57,7 +57,7 @@ Contact and profiles: me@ifkash.dev, GitHub kashifulhaque, Hugging Face ifkash, 
 - Opencode theme for VS Code: Light and dark VS Code themes generated from OpenCode reference colors.
 
 ## Reinforcement learning
-The RL section contains reinforcement learning experiments, including a Snake DQN project with a frozen target network, Double DQN action selection, a dueling head, 3-step returns, and Huber loss.
+The RL section contains reinforcement learning experiments. RL Computer Use post-trains Qwen3-VL-4B with GRPO and LoRA to operate web pages in MiniWoB++ from screenshots alone, clicking by pixel. Over four single-GPU runs costing about $120, success across all 117 MiniWoB++ tasks rose from 50% for the base model to 72%, and held-out success rose from 65% to 80%. Its write-up and run records are at https://rl.ifkash.dev/projects/rl-computer-use. The section also includes a Snake DQN project with a frozen target network, Double DQN action selection, a dueling head, 3-step returns, and Huber loss.
 
 ## Tools
 - PDF Annotator: A client-side PDF tool for text, freehand drawing, signatures, images, and downloads.

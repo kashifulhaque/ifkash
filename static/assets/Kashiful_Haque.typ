@@ -9,15 +9,14 @@
 = #cardo_headings[Kashiful Haque]
 +91 8240868544 • #link("mailto:me@ifkash.dev")[me\@ifkash.dev] • #link("https://github.com/kashifulhaque")[github] • #link("https://hf.co/ifkash")[huggingface] • #link("https://www.linkedin.com/in/kashifulhaque")[linkedin] • #link("https://ifkash.dev")[ifkash.dev]
 
-ML Engineer with 4 YOE shipping production LLM systems: agent runtimes in Go and Python, hybrid retrieval, and fine-tuned LLMs on vLLM. Pre-trained a 360M LLaMA from scratch, aligned Llama-3.2 3B with ORPO, and built an LLM inference engine in C++. Targeting pre-training, RL post-training, and GPU inference roles: CUDA, HPC, and low-level runtimes.
+ML Engineer with 4 YOE shipping production LLM systems: agent runtimes, hybrid retrieval and fine-tuned LLMs. Pre-trained a 360M LLaMA from scratch, aligned Llama-3.2 3B with ORPO, and built an LLM inference engine in C++. Targeting pre-training, RL post-training, and GPU inference roles.
 
 = #cardo_headings[Work Experience]
 
 *#cardo[wand.ai]* #h(1fr) _Bangalore_ \
 _Backend AI / ML Engineer_ #h(1fr) 11/2025 -- Present \
-- Built Temporal-backed agent scheduling in Go: schedule APIs, overlap policies, Kafka events, and an agent scheduling tool.
-- Hardened the agent loop: context compaction, tool-argument validation, prompt-injection-safe attachments, and citations.
-- Built agent observability: conversation-scoped trace IDs, span hierarchy, and Kafka monitoring events with error context.
+- Built Temporal-backed agent scheduling in Go: schedule APIs, overlap policies and Kafka events.
+- Hardened the agent loop: context compaction, tool-argument validation, prompt-injection-safe attachments.
 - Implemented deferred OAuth/OIDC credentials: a spec transpiler emits auth gateways, OAuth triggers, and token refresh.
 - Added dynamic tools that agents define in the workflow spec and execute against workflow state variables at runtime.
 
@@ -29,22 +28,27 @@ _Engineer III_ #h(1fr) 02/2025 -- 11/2025 \
 
 *#cardo[Fiery]* #h(1fr) _Bangalore_ \
 _Associate Software Engineer_ #h(1fr) 01/2023 -- 02/2025 \
-- Built Fiery Scribe (flagship): turns customer print requests into printer XML, work that needed trained operators. Moved from LLM tool calling to fine-tuning, then to an in-browser ModernBERT classifier with the LLM only verifying.
-- Built AskDB: a local LLM agent that turns management's questions into SQL, then writes Python to build business reports, so managers no longer wait on engineers.
+- Built Fiery Scribe: turns customer print requests into real-life prints. Finetuned LLM tool calls for prints, then to an in-browser ModernBERT classifier with the LLM only verifying.
 - Built Fiery Chat, a hackathon winner that became internal and customer-facing products; fixed acronym hallucinations with QLoRA SFT on a hand-curated dataset, merged into a 7B model.
-- Served models via vLLM on T4 clusters (customers, sub-second p95 TTFT) and Ray Serve on 4x 1080 Ti (internal); trained on an RTX 4070 Ti.
+- Served models via vLLM on T4 clusters (customers) and on 4x 1080 Ti (internal); trained on a node of RTX 4070 Ti Super.
 
 = #cardo_headings[ML Engineering Work]
 
-*#cardo[banana.cpp: LLM Inference Engine in C++]* • 
-#link("https://github.com/kashifulhaque/banana.cpp")[github] \
-- Inference engine with KV-cache, speculative decoding, and continuous batching; 10x speedup via CPU parallelization and fused kernel optimizations.
+*#cardo[RL Computer Use: GRPO post-training for browser agents]* •
+#link("https://rl.ifkash.dev/projects/rl-computer-use")[project] •
+#link("https://github.com/weights-and-wires/RL-ComputerUse")[github] \
+- RL post-trained Qwen3-VL-4B to use web UIs from screenshots alone (pixel clicks, typing, drags) on MiniWoB++ with a from-scratch GRPO trainer: vLLM rollouts, LoRA, dynamic sampling, and a ratio cap; 4 single-GPU runs, about \$120.
+- Lifted success on all 117 MiniWoB++ tasks from 50% (base) to 72% and on held-out tasks from 65% to 80%, with no task reliably worse; the cap and a dual clip ended a 3.2e6 importance-ratio blow-up (max grad norm 3,710 to 0.42).
 
 *#cardo[Llama-3.2 3B Politeness Alignment using ORPO]* •
 #link("https://huggingface.co/weights-and-wires/Llama-3.2-3B-Polite-ORPO")[hf] •
 #link("https://blog.ifkash.dev/teaching-llama-3-to-be-polite")[blog] \
 - Applied ORPO with TRL + Unsloth to align Llama-3.2 3B to a behavioral policy (respond politely or refuse).
 - Built a 32k-row behavior preference dataset; validated convergence via reward margins and log-prob dynamics in W&B.
+
+*#cardo[banana.cpp: LLM Inference Engine in C++]* • 
+#link("https://github.com/kashifulhaque/banana.cpp")[github] \
+- Inference engine with KV-cache, speculative decoding, and continuous batching; 10x speedup via CPU parallelization and fused kernel optimizations.
 
 *#cardo[smol-llama: 360M LLM pre-training]* • #link("https://github.com/weights-and-wires/smol-llama")[github] • #link("https://huggingface.co/weights-and-wires/smol-llama")[hf] •
 #link("https://api.wandb.ai/links/dotslasha/lydqsle8")[wandb] •

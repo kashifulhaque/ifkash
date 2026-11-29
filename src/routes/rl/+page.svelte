@@ -16,7 +16,7 @@
   const experiments: Experiment[] = [
     {
       name: 'RL Computer Use',
-      desc: 'GRPO post-training of Qwen3-VL-4B to operate web UIs on MiniWoB++. From-scratch trainer with colocated vLLM rollouts, LoRA, and an RFT warm start on one H100. Task success rose from 47% (base) to 73%; held-out success rose from 63% to 67%.',
+      desc: 'GRPO post-training of Qwen3-VL-4B to operate web UIs on MiniWoB++ from screenshots alone, with pixel clicks, typing, and drags. From-scratch trainer with vLLM rollouts, LoRA, dynamic sampling, and a capped importance ratio. Four single-GPU runs for about $120. Success across all 117 tasks rose from 50% (base) to 72%; held-out success rose from 65% to 80%.',
       status: 'shipped',
       links: [
         { label: 'Project', url: 'https://rl.ifkash.dev/projects/rl-computer-use' },

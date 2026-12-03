@@ -1,0 +1,288 @@
+/* Namma. A Bengaluru design ("Namma Bengaluru"): the Garden City in cream
+   filter-coffee paper, rain-tree leaf green, gulmohar red-orange, Mysore-silk
+   maroon and zari gold, with a little Namma Metro purple. The light theme is
+   Filter coffee (warm cream) and the dark theme is Monsoon night (deep
+   blue-green ink with zari-gold and gulmohar accents).
+
+   Token blocks come first. Every other rule carries
+   `html[data-design="namma"]` so it outranks scoped component styles in
+   pages. The top bar, footer, and home layout live in `Shell.svelte` and
+   `Home.svelte`.
+
+   Fonts reuse packages the site already ships: Fraunces (soft, warm
+   headlines), Hanken Grotesk (body) and JetBrains Mono (labels). */
+
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/fraunces/full-italic.css";
+@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* ── Tokens: Filter coffee (light) ──────────────────────────── */
+
+[data-design="namma"] {
+  --bg: #f6efe0;
+  --surface: #fffaf0;
+  --surface-2: #efe2c6;
+  --surface-ink: #2a1c14;
+
+  --ink: #2a1c14;
+  --ink-2: #55412f;
+  --ink-3: #6b5744;
+  --ink-inverse: #fffaf0;
+
+  --line: #e3d2b0;
+  --line-strong: #a48a62;
+
+  --fjord: #2d6a3a;
+  --fjord-strong: #204f2a;
+  --fjord-wash: rgb(45 106 58 / 11%);
+  --falu: #c7421a;
+  --moss: #4d7a2a;
+  --moss-wash: rgb(77 122 42 / 12%);
+  --clay: #8a6210;
+  --danger: #a8312b;
+  --success: #2d6a3a;
+
+  --namma-silk: #7a1f33;
+  --namma-zari: #c9972b;
+  --namma-metro: #6d3fa3;
+
+  --hover-wash: rgb(42 28 20 / 4%);
+  --press-wash: rgb(42 28 20 / 8%);
+  --scrim: rgb(42 28 20 / 35%);
+  --code-surface: #efe2c6;
+  --shadow-color: rgb(42 28 20 / 30%);
+
+  --font-sans: "Hanken Grotesk Variable", "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader Variable", "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: "Fraunces Variable", Fraunces, "Iowan Old Style", Georgia, serif;
+
+  --radius-xs: 3px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+
+  /* Ilkal-saree temple border, built from tokens so it follows both themes:
+     a row of silk-maroon temple teeth with a zari dot (a kolam bead) between
+     each pair. */
+  --namma-ribbon:
+    radial-gradient(circle at 50% 78%, var(--namma-zari) 0 1.5px, transparent 2.2px),
+    linear-gradient(135deg, var(--namma-silk) 25%, transparent 25%),
+    linear-gradient(225deg, var(--namma-silk) 25%, transparent 25%);
+  --namma-ribbon-size: 14px 14px;
+}
+
+/* ── Tokens: Monsoon night (dark) ───────────────────────────── */
+
+[data-design="namma"][data-theme="dark"] {
+  --bg: #0b1a1b;
+  --surface: #12292a;
+  --surface-2: #08141a;
+  --surface-ink: #f2ead6;
+
+  --ink: #f2ead6;
+  --ink-2: #c8d0c6;
+  --ink-3: #9aaca4;
+  --ink-inverse: #0b1a1b;
+
+  --line: #20393a;
+  --line-strong: #4d716d;
+
+  --fjord: #7fd18f;
+  --fjord-strong: #a9e6b4;
+  --fjord-wash: rgb(127 209 143 / 12%);
+  --falu: #ff8458;
+  --moss: #a6d37c;
+  --moss-wash: rgb(166 211 124 / 13%);
+  --clay: #e8c05a;
+  --danger: #ff9a8c;
+  --success: #7fd18f;
+
+  --namma-silk: #b0415a;
+  --namma-zari: #e8c05a;
+  --namma-metro: #b190e6;
+
+  --hover-wash: rgb(242 234 214 / 5%);
+  --press-wash: rgb(242 234 214 / 9%);
+  --scrim: rgb(2 8 8 / 62%);
+  --code-surface: #08141a;
+  --shadow-color: rgb(0 0 0 / 55%);
+}
+
+/* ── Type ───────────────────────────────────────────────────── */
+
+html[data-design="namma"] :is(h1, h2, h3, .page-title, .section-title, .display) {
+  font-family: var(--font-display);
+  font-weight: 560;
+  letter-spacing: -0.015em;
+  font-optical-sizing: none;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 72, "wght" 560;
+}
+html[data-design="namma"] :is(h1, .page-title, .section-title, .display) {
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144, "wght" 520;
+}
+html[data-design="namma"] :is(em.serif, .serif) {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-optical-sizing: none;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 36, "wght" 400;
+}
+html[data-design="namma"] :is(.eyebrow, .label) {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fjord);
+}
+html[data-design="namma"] .index-row .name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-optical-sizing: none;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 72, "wght" 500;
+}
+html[data-design="namma"] ::selection {
+  background: color-mix(in srgb, var(--fjord) 28%, transparent);
+  color: var(--ink);
+}
+
+/* ── Page head: a temple border under the title ───────────────── */
+
+html[data-design="namma"] .page-head {
+  position: relative;
+  gap: var(--s-3);
+  padding: var(--s-7) 0 calc(var(--s-6) + 14px);
+  border-bottom: 0;
+}
+html[data-design="namma"] .page-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  background-color: var(--surface-2);
+  background-image: var(--namma-ribbon);
+  background-size: var(--namma-ribbon-size);
+  background-position: center;
+  border-radius: 2px;
+  opacity: 0.85;
+}
+html[data-design="namma"] .page-head .page-title {
+  font-weight: 500;
+}
+html[data-design="namma"] .page-head .lead {
+  font-size: var(--text-md);
+}
+
+/* ── Rows: a soft wash on hover ────────────────────────────── */
+
+html[data-design="namma"] .rows {
+  border-top: 0;
+}
+html[data-design="namma"] .page-head + .rows {
+  margin-top: var(--s-4);
+}
+html[data-design="namma"] .rows > li,
+html[data-design="namma"] .rows > .row {
+  border-bottom: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  transition: background var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+html[data-design="namma"] .rows > :last-child {
+  border-bottom-color: transparent;
+}
+html[data-design="namma"] .rows > li:hover,
+html[data-design="namma"] .rows > .row:hover,
+html[data-design="namma"] .rows > li:focus-within {
+  background: linear-gradient(90deg, var(--fjord-wash), var(--hover-wash) 60%, transparent);
+  box-shadow: inset 3px 0 0 var(--fjord);
+}
+html[data-design="namma"] .rows .row-n {
+  font-family: var(--font-mono);
+  color: var(--ink-3);
+}
+
+/* ── Cards: soft rounded edges ──────────────────────────────── */
+
+html[data-design="namma"] .card {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  /* A thin inner line, like a saree border. */
+  box-shadow: inset 0 0 0 3px var(--surface), inset 0 0 0 4px var(--line);
+}
+
+/* ── Buttons, tags, fields ──────────────────────────────────── */
+
+html[data-design="namma"] .btn {
+  border-radius: var(--radius-pill);
+}
+html[data-design="namma"] .btn:not(.btn-primary, .btn--primary, .btn--header, .btn--ghost, .btn-ghost):hover:not(:disabled) {
+  border-color: var(--fjord);
+  color: var(--fjord-strong);
+}
+html[data-design="namma"] .btn-primary,
+html[data-design="namma"] .btn--primary,
+html[data-design="namma"] .btn--header {
+  border-color: var(--ink);
+}
+html[data-design="namma"] .tag {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+  border-radius: var(--radius-pill);
+}
+html[data-design="namma"] .field {
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+html[data-design="namma"] .field:focus {
+  border-color: var(--fjord);
+}
+html[data-design="namma"] .link-arrow:hover {
+  color: var(--fjord);
+}
+
+/* ── Tables ─────────────────────────────────────────────────── */
+
+html[data-design="namma"] table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+html[data-design="namma"] :is(.prose, main, #main) table thead th {
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--line-strong);
+}
+html[data-design="namma"] :is(.prose, main, #main) table tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--surface-2) 45%, transparent);
+}
+html[data-design="namma"] :is(.prose, main, #main) table :is(td, th) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Detail pages ───────────────────────────────────────────── */
+
+html[data-design="namma"] .detail .facts {
+  padding-left: var(--s-4);
+  border-left: 2px solid var(--fjord);
+}
+html[data-design="namma"] .detail .facts dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-design="namma"] * {
+    scroll-behavior: auto;
+  }
+}

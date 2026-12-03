@@ -132,8 +132,8 @@ cd api && npx wrangler d1 migrations apply ifkash --local
   file; never edit an applied one. CI applies pending migrations to the remote D1 before
   each Worker deploy, so a migration ships with the `api/**` push that needs it.
 - **Design system** is documented in `DESIGN.md`. The base tokens (the Almanac values)
-  are CSS variables at the top of `src/app.css`. Three designs, **Almanac** (default),
-  **Japandi**, and **Ember**, each have their own folder in `src/lib/designs/<id>/` with
+  are CSS variables at the top of `src/app.css`. Two designs, **Almanac** (default)
+  and **Namma**, each have their own folder in `src/lib/designs/<id>/` with
   `meta.ts`, `Shell.svelte` (top bar, nav, footer, `fullWidth` prop, default slot),
   `Home.svelte`, and `design.css` (token overrides under `[data-design="<id>"]`). Designs
   can differ in layout, not just color. `src/lib/designs/registry.ts` maps ids to

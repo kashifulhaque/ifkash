@@ -6,11 +6,10 @@
  * To add a design, import its `meta.ts` and add it to `DESIGN_LIST`.
  */
 import { meta as almanac } from './almanac/meta';
-import { meta as japandi } from './japandi/meta';
-import { meta as ember } from './ember/meta';
+import { meta as namma } from './namma/meta';
 import type { DesignMeta, Theme } from './shared';
 
-export const DESIGN_LIST = [almanac, japandi, ember] as const;
+export const DESIGN_LIST = [almanac, namma] as const;
 
 export type Design = (typeof DESIGN_LIST)[number]['id'];
 
@@ -18,8 +17,7 @@ export const DEFAULT_DESIGN: Design = 'almanac';
 
 export const DESIGN_METAS: Record<Design, DesignMeta<Design>> = {
 	almanac,
-	japandi,
-	ember,
+	namma,
 };
 
 /** The list the design dropdown shows. */

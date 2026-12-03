@@ -1,12 +1,12 @@
 # ifkash.dev design system
 
-The site has three designs: Almanac (default), Japandi, and Ember. Each design
+The site has two designs: Almanac (default) and Namma. Each design
 has its own layout (shell and home page), tokens, fonts, and graphics. All
 designs share one set of token names, defined in `src/app.css`.
 
 The **Design** dropdown in the top bar saves the choice in `localStorage`
 under `ifkash-design`. An inline script in `app.html` applies it before paint
-as `data-design` on `<html>` (`almanac`, `japandi`, or `ember`). Without a
+as `data-design` on `<html>` (`almanac` or `namma`). Without a
 saved choice, or with a saved id that no longer exists, the site uses
 Almanac. Light and dark are a separate choice (`ifkash-theme`, `data-theme`).
 
@@ -25,8 +25,8 @@ src/lib/designs/
   relics.ts          Relic badge from the Cinderheart codex
   ThemeToggle.svelte Day and night button with the theme logic
   almanac/  meta.ts  Shell.svelte  Home.svelte  design.css
-  japandi/  meta.ts  Shell.svelte  Home.svelte  design.css
-  ember/    meta.ts  Shell.svelte  Home.svelte  design.css
+  namma/   meta.ts  Shell.svelte  Home.svelte  design.css
+            sky.ts  Scene.svelte  Tile.svelte  TimeDial.svelte  ambience.ts
 ```
 
 `src/routes/+layout.svelte` renders `registry[design].Shell` around every page.
@@ -197,48 +197,49 @@ Almanac only:
   `0 12px 32px -12px var(--shadow-color)`.
 - No pure `#000` or `#fff` backgrounds outside media.
 
-## Japandi
+## Namma
 
-Japandi mixes Japanese and Scandinavian design: plenty of empty space,
-natural materials, and a quiet palette. The light theme is Washi (warm paper
-with a fibre texture), and the dark theme is Sumi (charcoal with a lantern
-amber accent). Headlines use Shippori Mincho, body text uses Zen Kaku Gothic
-New, and small numbers use IBM Plex Mono.
+Namma is a Bengaluru design ("Namma Bengaluru", the Garden City). The palette
+is cream filter-coffee paper, rain-tree leaf green, gulmohar red-orange,
+Mysore-silk maroon and zari gold, with Namma Metro purple as a small accent.
+The light theme is Filter coffee (warm cream) and the dark theme is Monsoon
+night (deep blue-green ink with zari-gold and gulmohar accents). Headlines use
+Fraunces with soft, wonky axes, body text uses Hanken Grotesk, and labels use
+JetBrains Mono. All three fonts are already dependencies, imported at the top
+of `namma/design.css`. All artwork is original and drawn in code.
 
-- **Shell:** there is no top bar. A rail on the right edge holds a red seal
-  (`Seal.svelte`), the wordmark set vertically, and the nav as vertical labels
-  with kanji captions. Below 900px, the nav moves into a bottom sheet that
-  slides up behind a shoji lattice.
-- **Home:** an ensō brush circle paints itself on load (`enso.ts`). The index
-  is a grid of 2:1 tiles, and the facts sit on raked-sand lines. A canvas
-  (`Drift.svelte`) drifts a few seasonal shapes, chosen by month.
-- **Inner pages:** `.page-head` splits into the title on the left and a
-  vertical eyebrow on the right. `.rows.list` becomes a two-column tile grid,
-  and content fades in with an ink-bleed blur.
-
-## Ember
-
-Ember is a dark-fantasy design in the style of souls-like game menus. It
-suits the site's own game, Cinderheart. The dark theme is Night (near-black
-umber, gold, and ash), and the light theme is Vellum (a parchment map with
-contour lines). Headlines use Cinzel in wide-tracked capitals, and body text
-uses Cormorant Garamond at 19px and weight 500, so that it stays readable on
-dark backgrounds. Ember raises the `--text-*` scale to match.
-
-- **Shell:** a fixed stage behind the content draws a halo, light rays, fog,
-  a vignette, and a few drifting embers (`Embers.svelte`). On desktop, the
-  nav is a vertical menu on the left with a gold selector that follows hover
-  and arrow keys (`menu.ts`). Below 1000px, a **Menu** button opens a
-  full-screen menu, which Esc also opens. A hints bar at the bottom lists the
-  keyboard shortcuts.
-- **Home:** a title screen with the name in gold, a "Press any key" prompt, a
-  banner reveal, and the main menu. The banner plays once per session, and the menu also appears after two seconds,
-  or when it gets focus. The facts form a status sheet.
-- **Inner pages:** `.page-head` becomes a banner with filigree corners. At
-  1100px and wider, `.rows` becomes an inventory list, and a panel on the
-  right describes the hovered or focused row.
-- Ember evokes the genre, but it uses no names, terms, logos, or assets from
-  any game.
+- **Shell:** a sticky top bar with the wordmark, a small `Tile` icon, pill
+  navigation (never wraps), the Design dropdown, and the theme toggle. A live
+  chip reads the `sky` store and links to `/#scene`. From 1500px it reads
+  "BLR 19:42 · Golden hour"; below that it shows a coloured dot and the time
+  only (the time stays visible on mobile). The bar's underline is tinted by the
+  sky accent, which the shell sets inline as a CSS custom property because the
+  value is dynamic. Below 900px a **Menu** button opens the nav (Esc closes
+  it). The footer has the link groups, the coordinates line, a temple-border
+  band, "Back to the lake", and "Made in Namma Bengaluru."
+- **Home:** a full-width Bengaluru skyline over a lake (`Scene.svelte`, about
+  `min(78vh, 720px)` tall, unobstructed) with Vidhana Soudha, UB City, Namma
+  Metro and rain trees. Below it is a two-column row: the greeting on the left
+  (eyebrow with time and phase, a headline that depends on the phase and on
+  rush hour, such as "Filter coffee hour" or "Stuck in Silk Board traffic?")
+  and `TimeDial.svelte` on the right. Mobile stacks scene, greeting, dial.
+- **Sky engine:** `sky.ts` computes the real sun and moon position for
+  Bengaluru (IST), the phase, daylight and a `SkyPalette`, and exposes a
+  `sky` store plus a `weather` store from Open-Meteo. The dial has a time
+  scrubber, a ripple toggle for the lake, and a procedural WebAudio ambience
+  toggle (`ambience.ts`) that stays off until the visitor turns it on. The
+  scene shows live weather (rain and cloud) and city events from
+  `$sky.city`: Namma Metro running, rush hour, and Vidhana Soudha lit at
+  night. Clicking the auto-rickshaw plays an easter-egg honk. The home page
+  ends with a "Greetings from Bengaluru" postcard built from the same store.
+- **Tiles:** `Tile.svelte` draws Karnataka kolam and Mysore-silk motifs (sun,
+  moon, flower) that mark sections and the postcard stamp. Everything honors
+  `prefers-reduced-motion`.
+- **Inner pages:** `.page-head` ends in an Ilkal-saree temple border built
+  from token-coloured gradients (`--namma-ribbon` in `design.css`, reused by
+  the footer band). `.rows` get a soft wash and a green edge on hover,
+  `.card` has a rounded edge with an inner line, buttons and tags are pills,
+  and table headers are mono on `--surface-2`.
 
 ## Page patterns
 

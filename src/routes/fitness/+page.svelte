@@ -38,7 +38,6 @@
 
   type Card = {
     name: string;
-    desc: string;
     href: string;
     icon: typeof Dumbbell;
   };
@@ -47,13 +46,11 @@
     {
       name: 'Workout',
       icon: Dumbbell,
-      desc: 'The four-day upper/lower split, the cardio rules and the week checklist — plus a log to track every session and progressive overload.',
       href: '/fitness/workout'
     },
     {
       name: 'Insights',
       icon: TrendingUp,
-      desc: 'Is it working? The bodyweight trend, the day/week/month training report, every fitted rate and projection, and the full session history.',
       href: '/fitness/workout/insights'
     }
   ];
@@ -62,7 +59,7 @@
 <header class="page-head">
   <p class="eyebrow"><span class="led" aria-hidden="true"></span>Private</p>
   <h1 class="section-title" use:splitReveal>Fitness</h1>
-  <p class="section-subtitle">Training in one place. Sign in with Google to log your sessions.</p>
+  <p class="section-subtitle">Training in one place.</p>
 </header>
 
 <section class="entries" aria-label="Fitness tools">
@@ -78,7 +75,6 @@
               </span>
               {card.name}
             </span>
-            <p class="entry-desc">{card.desc}</p>
           </div>
           <span class="entry-arrow" aria-hidden="true">&rarr;</span>
         </a>

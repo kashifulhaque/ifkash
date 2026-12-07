@@ -39,7 +39,14 @@ export type Exercise = {
 // on different equipment — a machine pec fly and dumbbell flyes are 50 kg apart
 // — so loads are only comparable within one implement. '' means unspecified
 // (every set logged before this field existed).
-export type Equipment = '' | 'Barbell' | 'Dumbbell' | 'Machine' | 'Cable' | 'Smith' | 'Bodyweight';
+export type Equipment =
+  | ''
+  | 'Barbell'
+  | 'Dumbbell'
+  | 'Machine'
+  | 'Cable'
+  | 'Smith'
+  | 'Bodyweight';
 
 export const EQUIPMENT_OPTIONS: Equipment[] = [
   'Barbell',
@@ -50,71 +57,90 @@ export const EQUIPMENT_OPTIONS: Equipment[] = [
   'Bodyweight'
 ];
 
-// Four compact lifting days per week, with an optional fifth day for easy
-// cardio and core. Leave a rest / walking day between the two pairs:
+// Four lifting days per week, upper/lower twice, with an optional fifth day
+// for longer cardio and core:
 //
 //   Mon Upper A · Tue Lower A · Wed rest · Thu Upper B · Fri Lower B
 //   Sat optional cardio + core · Sun rest
 //
-// The lifting sessions stay at four trackable exercise slots. After a recent
-// training break, consistency and adding reps matter more than crushing volume.
-// The optional day never makes up a missed lift; just resume the next session.
-// missed lift; just resume the next planned session.
+// Goal: fat loss while building a V-taper. Pulling for lat width, lateral
+// delts, upper chest, and rear delts get the most weekly volume (about 14
+// back sets, 10-12 direct side-delt sets). Legs get enough work to keep
+// strength and muscle in a deficit without being the focus. Core work trains
+// the abs straight and against rotation; there is no weighted oblique work,
+// because it thickens the waist.
+//
+// Names that already existed are kept identical so logged history carries on.
 //
 // The gym: crosstrainer, cycle, treadmill, incline/shoulder-press machine,
 // lat pulldown, cable row, pec fly / reverse pec deck, leg raise, leg curl,
 // leg press, cable stack, Smith machine, barbell, back extension, benches,
-// dumbbells, kettlebell, and mat.
+// dumbbells, kettlebell, bands, and mat.
 
 /**
  * How to run every session, shown with the plan. The weekly minimum is four
- * short lifting sessions; the fifth day is optional.
+ * lifting sessions; the fifth day is optional.
  */
 export const PLAN_RULES: string[] = [
-  'Keep lifting sessions to about 40–50 min. Warm up with 5 min easy movement and 1–2 lighter ramp-up sets for the first lift.',
-  'After a break of 2+ weeks, do 2 working sets per exercise for your first two weeks back; use easy loads and finish each set with 3 good reps left. Then build to the listed sets and leave 1–2 reps in reserve.',
-  'Rest about 2 min after presses, rows, squats and hinges; 60–90 sec on accessories. Keep transitions simple and leave the gym on time.',
-  'Use the rep range shown. When every set reaches its top number with clean form, add the smallest available weight and build reps again.',
-  'If you miss a day, do the next session in order; do not double up or cram. The optional fifth day is a bonus, never a make-up day.',
-  'Aim for a repeatable daily step target (start at 7,000; build toward 8,000–10,000). Sleep and a manageable food deficit matter more for fat loss than extra gym time.'
+  'Sessions run 60–90 min: 5 min easy crosstrainer and 1–2 ramp-up sets for the first lift, about 55–65 min of lifting, then 10 min crosstrainer.',
+  'First week on this plan: do 2 working sets of every new exercise to learn it, then build to the listed sets.',
+  'Leave 1–2 reps in reserve on compounds. On isolation lifts (raises, flyes, curls, pushdowns), take the last set close to failure with clean form.',
+  'Double progression: when every set reaches the top of the rep range, add the smallest available weight and build reps again.',
+  'Rest 2–3 min on starred lifts, 60–90 sec on accessories. Run the pairs marked “superset” back to back to save time.',
+  'Short on time: keep every starred lift and cut unstarred rows from the bottom up. Never cut the starred lifts to fit in cardio.',
+  'In a deficit the goal is to hold or slowly add load on starred lifts. If they drop two weeks running, remove one set from each accessory, not from the compounds. Every 6–8 weeks, take a lighter week with half the sets.',
+  'If you miss a day, do the next session in order; do not double up. The fifth day is a bonus, never a make-up day.',
+  'Walk 8,000–10,000 steps a day. Steps, sleep, and the deficit drive fat loss; the lifting keeps the muscle that makes the V-taper show.'
 ];
 
-/** Day 1 (Mon): balanced upper, with a small shoulder accessory. */
+/** Day 1 (Mon): lat width and flat pressing, plus side and rear delts. */
 export const UPPER_A: Exercise[] = [
-  { name: 'Dumbbell bench press', scheme: '3×8-12', kind: 'weighted', equipment: 'Dumbbell', priority: true },
-  { name: 'Lat pulldown', scheme: '3×8-12', kind: 'weighted', equipment: 'Machine', priority: true, note: 'comfortable shoulder-width grip' },
-  { name: 'Seated cable row', scheme: '2×10-12', kind: 'weighted', equipment: 'Machine' },
-  { name: 'Dumbbell lateral raise', scheme: '2×12-15', kind: 'weighted', equipment: 'Dumbbell' }
+  { name: 'Lat pulldown', scheme: '4×8-12', kind: 'weighted', equipment: 'Machine', priority: true, note: 'wide overhand grip; pull to upper chest, drive elbows down to your sides' },
+  { name: 'Barbell bench press', scheme: '3×6-10', kind: 'weighted', equipment: 'Barbell', priority: true, alt: 'Dumbbell bench press or Smith bench if the bench is taken' },
+  { name: 'Single-arm dumbbell row', scheme: '3×10-12', kind: 'weighted', equipment: 'Dumbbell', note: 'per side; hand on bench, pull toward your hip to hit the lats' },
+  { name: 'Machine shoulder press', scheme: '3×8-12', kind: 'weighted', equipment: 'Machine', alt: 'Seated dumbbell shoulder press' },
+  { name: 'Cable lateral raise', scheme: '3×12-15', kind: 'weighted', equipment: 'Cable', priority: true, note: 'per side, cable behind you; superset with reverse pec deck' },
+  { name: 'Reverse pec deck', scheme: '3×15-20', kind: 'weighted', equipment: 'Machine', note: 'superset with cable lateral raise' },
+  { name: 'Cable triceps pushdown', scheme: '2×10-15', kind: 'weighted', equipment: 'Cable' }
 ];
 
-/** Day 2 (Tue): leg press and hamstring focus. */
+/** Day 2 (Tue): squat pattern, single-leg work, and abs. */
 export const LOWER_A: Exercise[] = [
-  { name: 'Leg press', scheme: '3×8-12', kind: 'weighted', equipment: 'Machine', priority: true, note: 'controlled depth; keep lower back on pad' },
+  { name: 'Smith machine squat', scheme: '4×6-10', kind: 'weighted', equipment: 'Smith', priority: true, note: 'comfortable depth; stop before form changes', alt: 'Leg press 4×10-12 if the Smith is taken' },
   { name: 'Dumbbell Romanian deadlift', scheme: '3×8-12', kind: 'weighted', equipment: 'Dumbbell', priority: true },
-  { name: 'Leg curls', scheme: '2×10-15', kind: 'weighted', equipment: 'Machine' },
-  { name: 'Dumbbell calf raise', scheme: '2×10-15', kind: 'weighted', equipment: 'Dumbbell' }
+  { name: 'Bulgarian split squat', scheme: '3×8-12', kind: 'weighted', equipment: 'Dumbbell', note: 'per leg; rear foot on bench, start with bodyweight if balance is shaky', alt: 'Dumbbell reverse lunge' },
+  { name: 'Leg curls', scheme: '3×10-15', kind: 'weighted', equipment: 'Machine' },
+  { name: 'Smith machine calf raise', scheme: '3×10-15', kind: 'weighted', equipment: 'Smith', note: 'toes on a plate; pause at the bottom', alt: 'Dumbbell calf raise' },
+  { name: 'Cable crunch', scheme: '3×10-15', kind: 'weighted', equipment: 'Cable', note: 'kneeling, rope; curl the ribs to the hips, hips stay still' }
 ];
 
-/** Day 3 (Thu): incline press and upper-back work. */
+/** Day 3 (Thu): upper chest and back thickness, extra side-delt volume. */
 export const UPPER_B: Exercise[] = [
-  { name: 'Incline chest press', scheme: '3×8-12', kind: 'weighted', equipment: 'Machine', priority: true },
-  { name: 'Cable row', scheme: '3×8-12', kind: 'weighted', equipment: 'Machine' },
-  { name: 'Reverse pec deck', scheme: '2×12-15', kind: 'weighted', equipment: 'Machine' },
-  { name: 'Dumbbell bicep curl', scheme: '2×10-15', kind: 'weighted', equipment: 'Dumbbell' }
+  { name: 'Incline dumbbell press', scheme: '4×8-12', kind: 'weighted', equipment: 'Dumbbell', priority: true, note: 'bench at 30°', alt: 'Incline chest press machine or incline barbell bench' },
+  { name: 'Seated cable row', scheme: '4×8-12', kind: 'weighted', equipment: 'Machine', priority: true, note: 'close neutral grip; chest up, squeeze shoulder blades' },
+  { name: 'Neutral-grip lat pulldown', scheme: '3×10-12', kind: 'weighted', equipment: 'Machine', note: 'V-handle or close grip; full stretch at the top' },
+  { name: 'Pec fly', scheme: '2×12-15', kind: 'weighted', equipment: 'Machine' },
+  { name: 'Dumbbell lateral raise', scheme: '4×12-20', kind: 'weighted', equipment: 'Dumbbell', priority: true, note: 'lead with elbows, stop at shoulder height; superset with face pull' },
+  { name: 'Cable face pull', scheme: '2×15-20', kind: 'weighted', equipment: 'Cable', note: 'rope at eye level; pull apart toward your ears' },
+  { name: 'Hammer curl', scheme: '2×10-12', kind: 'weighted', equipment: 'Dumbbell' }
 ];
 
-/** Day 4 (Fri): squat pattern, hinge, and a little core. */
+/** Day 4 (Fri): hinge, leg press, and core. */
 export const LOWER_B: Exercise[] = [
-  { name: 'Smith machine squat', scheme: '3×8-12', kind: 'weighted', equipment: 'Smith', priority: true, note: 'comfortable depth; stop before form changes' },
-  { name: 'Barbell Romanian deadlift', scheme: '3×8-10', kind: 'weighted', equipment: 'Barbell', priority: true },
-  { name: 'Leg curls', scheme: '2×10-15', kind: 'weighted', equipment: 'Machine' },
-  { name: 'Lying leg raise', scheme: '2×8-12', kind: 'bodyweight', equipment: 'Bodyweight', note: 'bend knees if needed; move without swinging' }
+  { name: 'Barbell Romanian deadlift', scheme: '4×6-10', kind: 'weighted', equipment: 'Barbell', priority: true, note: 'hips back, bar close to legs, flat back' },
+  { name: 'Leg press', scheme: '4×10-15', kind: 'weighted', equipment: 'Machine', priority: true, note: 'controlled depth; keep lower back on the pad' },
+  { name: 'Back extension', scheme: '3×12-15', kind: 'weighted', equipment: 'Machine', note: 'hold a plate or dumbbell once bodyweight is easy; round over and roll up for glutes and hamstrings' },
+  { name: 'Leg curls', scheme: '3×10-15', kind: 'weighted', equipment: 'Machine', note: 'slow 3-second lowering' },
+  { name: 'Leg press calf raise', scheme: '3×12-20', kind: 'weighted', equipment: 'Machine' },
+  { name: 'Leg raise', scheme: '3×10-15', kind: 'bodyweight', equipment: 'Bodyweight', note: "leg-raise station; curl the pelvis up, don't swing" }
 ];
 
-/** Day 5 (Sat): optional easy cardio, then two brief core exercises. */
+/** Day 5 (Sat): optional longer crosstrainer, then light delts and core. */
 export const CARDIO_DAY: Exercise[] = [
-  { name: 'Lying leg raise', scheme: '2×8-12', kind: 'bodyweight', equipment: 'Bodyweight' },
-  { name: 'Plank', scheme: '2×20-40s', kind: 'time', equipment: 'Bodyweight' }
+  { name: 'Cable lateral raise', scheme: '2×15-20', kind: 'weighted', equipment: 'Cable', note: 'light; per side', alt: 'Band lateral raise' },
+  { name: 'Pallof press', scheme: '2×10-12', kind: 'weighted', equipment: 'Cable', note: 'per side; resist the rotation', alt: 'Band Pallof press' },
+  { name: 'Dead bug', scheme: '2×8-10', kind: 'bodyweight', equipment: 'Bodyweight', note: 'per side; lower back pressed into the mat' },
+  { name: 'Plank', scheme: '2×30-60s', kind: 'time', equipment: 'Bodyweight' }
 ];
 
 export type DayLabel = 'Upper A' | 'Lower A' | 'Upper B' | 'Lower B' | 'Cardio';
@@ -145,14 +171,14 @@ export type DayInfo = {
 };
 
 export const DAY_INFO: Record<DayLabel, DayInfo> = {
-  'Upper A': { day: 'Mon', detail: 'chest / back / shoulders', cardio: 'Optional: 5–10 min easy cooldown' },
-  'Lower A': { day: 'Tue', detail: 'quads / hamstrings / calves', cardio: 'Optional: 5 min easy cooldown' },
-  'Upper B': { day: 'Thu', detail: 'chest / back / rear delts / triceps', cardio: 'Optional: 5–10 min easy cooldown' },
-  'Lower B': { day: 'Fri', detail: 'quads / hamstrings / core', cardio: 'Optional: 5 min easy cooldown' },
+  'Upper A': { day: 'Mon', detail: 'lats / chest / side + rear delts / arms', cardio: '10 min crosstrainer intervals: 30 s hard, 90 s easy' },
+  'Lower A': { day: 'Tue', detail: 'quads / hamstrings / calves / abs', cardio: '10 min easy crosstrainer' },
+  'Upper B': { day: 'Thu', detail: 'upper chest / mid-back / lats / side delts / arms', cardio: '10 min crosstrainer intervals: 30 s hard, 90 s easy' },
+  'Lower B': { day: 'Fri', detail: 'hamstrings / glutes / quads / calves / core', cardio: '10 min easy crosstrainer' },
   Cardio: {
     day: 'Sat',
-    detail: 'optional easy cardio + core',
-    cardio: '25–35 min easy conversational pace',
+    detail: 'optional crosstrainer + light delts and core',
+    cardio: '35–45 min crosstrainer at a pace where you can still talk',
     optional: true
   }
 };
@@ -161,14 +187,20 @@ export const DAY_INFO: Record<DayLabel, DayInfo> = {
 // history keeps the right units and implement.
 const LEGACY_KIND: Record<string, ExerciseKind> = {
   'Hanging leg raise': 'bodyweight',
+  'Lying leg raise': 'bodyweight',
   Crunches: 'bodyweight'
 };
 const LEGACY_EQUIPMENT: Record<string, Equipment> = {
   'Row machine': 'Machine',
-  'Incline dumbbell press': 'Dumbbell',
   Deadlift: 'Barbell',
   'Hanging leg raise': 'Bodyweight',
-  Crunches: 'Bodyweight'
+  'Lying leg raise': 'Bodyweight',
+  Crunches: 'Bodyweight',
+  'Dumbbell bench press': 'Dumbbell',
+  'Dumbbell calf raise': 'Dumbbell',
+  'Incline chest press': 'Machine',
+  'Cable row': 'Machine',
+  'Dumbbell bicep curl': 'Dumbbell'
 };
 
 // Name → kind lookup across every template, so history / restored off-template
@@ -248,14 +280,15 @@ export function cardioMet(kind: string): number {
   return CARDIO_OPTIONS.find((o) => o.value === kind)?.met ?? 6.0;
 }
 
-// Suggested short cooldowns on lifting days; the optional fifth day is the
-// only dedicated cardio session. Steps happen outside the gym.
+// Short crosstrainer finishers after lifting: intervals after upper days, when
+// the legs are fresh, and easy steady work after lower days. The optional
+// fifth day is the long session. Steps happen outside the gym.
 export const CARDIO_DEFAULTS: Record<DayLabel, { kind: string; minutes: number }> = {
-  'Upper A': { kind: 'Crosstrainer', minutes: 8 },
-  'Lower A': { kind: 'Crosstrainer', minutes: 5 },
-  'Upper B': { kind: 'Crosstrainer', minutes: 8 },
-  'Lower B': { kind: 'Crosstrainer', minutes: 5 },
-  Cardio: { kind: 'Crosstrainer', minutes: 30 }
+  'Upper A': { kind: 'Crosstrainer (intervals)', minutes: 10 },
+  'Lower A': { kind: 'Crosstrainer', minutes: 10 },
+  'Upper B': { kind: 'Crosstrainer (intervals)', minutes: 10 },
+  'Lower B': { kind: 'Crosstrainer', minutes: 10 },
+  Cardio: { kind: 'Crosstrainer', minutes: 40 }
 };
 
 // ---- API types -------------------------------------------------------------

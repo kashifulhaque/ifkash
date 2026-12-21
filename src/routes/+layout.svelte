@@ -3,7 +3,7 @@
   // Every design's overrides load up front. They are scoped by
   // `data-design`, and they must come after app.css to win ties.
   import "$lib/designs/almanac/design.css";
-  import "$lib/designs/namma/design.css";
+  import "$lib/designs/isometric/design.css";
   import { onMount, tick } from "svelte";
   import { page } from "$app/stores";
   import { afterNavigate } from "$app/navigation";

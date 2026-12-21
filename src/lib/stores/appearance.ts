@@ -11,7 +11,7 @@ export { isDesign };
 
 export const THEME_COLORS: Record<Design, Record<Theme, string>> = {
 	almanac: DESIGN_METAS.almanac.themeColors,
-	namma: DESIGN_METAS.namma.themeColors,
+	isometric: DESIGN_METAS.isometric.themeColors,
 };
 
 export function readDesign(): Design {

@@ -9,8 +9,8 @@ import type { DesignMeta } from './shared';
 
 import AlmanacShell from './almanac/Shell.svelte';
 import AlmanacHome from './almanac/Home.svelte';
-import NammaShell from './namma/Shell.svelte';
-import NammaHome from './namma/Home.svelte';
+import IsometricShell from './isometric/Shell.svelte';
+import IsometricHome from './isometric/Home.svelte';
 
 /** Props every Shell receives. A Shell also renders a default `<slot />`. */
 export type ShellComponent = ComponentType<SvelteComponent<{ fullWidth?: boolean }>>;
@@ -25,7 +25,7 @@ export interface DesignEntry {
 
 export const registry: Record<Design, DesignEntry> = {
 	almanac: { meta: DESIGN_METAS.almanac, Shell: AlmanacShell, Home: AlmanacHome },
-	namma: { meta: DESIGN_METAS.namma, Shell: NammaShell, Home: NammaHome },
+	isometric: { meta: DESIGN_METAS.isometric, Shell: IsometricShell, Home: IsometricHome },
 };
 
 export { DESIGNS };

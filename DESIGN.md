@@ -1,12 +1,12 @@
 # ifkash.dev design system
 
-The site has two designs: Almanac (default) and Namma. Each design
+The site has two designs: Almanac (default) and Isometric. Each design
 has its own layout (shell and home page), tokens, fonts, and graphics. All
 designs share one set of token names, defined in `src/app.css`.
 
 The **Design** dropdown in the top bar saves the choice in `localStorage`
 under `ifkash-design`. An inline script in `app.html` applies it before paint
-as `data-design` on `<html>` (`almanac` or `namma`). Without a
+as `data-design` on `<html>` (`almanac` or `isometric`). Without a
 saved choice, or with a saved id that no longer exists, the site uses
 Almanac. Light and dark are a separate choice (`ifkash-theme`, `data-theme`).
 
@@ -25,8 +25,9 @@ src/lib/designs/
   relics.ts          Relic badge from the Cinderheart codex
   ThemeToggle.svelte Day and night button with the theme logic
   almanac/  meta.ts  Shell.svelte  Home.svelte  design.css
-  namma/   meta.ts  Shell.svelte  Home.svelte  design.css
-            sky.ts  Scene.svelte  Tile.svelte  TimeDial.svelte  ambience.ts
+  isometric/ meta.ts  Shell.svelte  Home.svelte  design.css  iso.ts
+            buildings.ts  Art.svelte  Building.svelte  World.svelte
+            gridworld.ts  gridview.ts  Gridboard.svelte
 ```
 
 `src/routes/+layout.svelte` renders `registry[design].Shell` around every page.
@@ -57,7 +58,7 @@ Rules for `design.css`:
   token in the dark block, or the light value leaks into dark mode.
 - Scope every other rule with `html[data-design="<id>"]`.
 - Import the design's fonts at the top of this file, for example
-  `@import "@fontsource-variable/cinzel";`. Don't import design fonts in
+  `@import "@fontsource-variable/archivo/standard.css";`. Don't import design fonts in
   `app.css`.
 - Use the canonical token names. Don't add tokens that other designs need to
   know about.
@@ -197,49 +198,42 @@ Almanac only:
   `0 12px 32px -12px var(--shadow-color)`.
 - No pure `#000` or `#fff` backgrounds outside media.
 
-## Namma
+## Isometric
 
-Namma is a Bengaluru design ("Namma Bengaluru", the Garden City). The palette
-is cream filter-coffee paper, rain-tree leaf green, gulmohar red-orange,
-Mysore-silk maroon and zari gold, with Namma Metro purple as a small accent.
-The light theme is Filter coffee (warm cream) and the dark theme is Monsoon
-night (deep blue-green ink with zari-gold and gulmohar accents). Headlines use
-Fraunces with soft, wonky axes, body text uses Hanken Grotesk, and labels use
-JetBrains Mono. All three fonts are already dependencies, imported at the top
-of `namma/design.css`. All artwork is original and drawn in code.
+Isometric is the site as a small model town on a board. Each section of the
+site is one building, and the town on the home page is also the navigation.
+The light theme is Daylight (pale sage board, coral, gold and teal paint). The
+dark theme is After hours: the same model at night, with lit windows and lamps.
+Type is Archivo, which has a width axis: headlines are wide and heavy, body text
+is normal. JetBrains Mono is for data and code only. Everything is drawn in code
+as inline SVG.
 
-- **Shell:** a sticky top bar with the wordmark, a small `Tile` icon, pill
-  navigation (never wraps), the Design dropdown, and the theme toggle. A live
-  chip reads the `sky` store and links to `/#scene`. From 1500px it reads
-  "BLR 19:42 · Golden hour"; below that it shows a coloured dot and the time
-  only (the time stays visible on mobile). The bar's underline is tinted by the
-  sky accent, which the shell sets inline as a CSS custom property because the
-  value is dynamic. Below 900px a **Menu** button opens the nav (Esc closes
-  it). The footer has the link groups, the coordinates line, a temple-border
-  band, "Back to the lake", and "Made in Namma Bengaluru."
-- **Home:** a full-width Bengaluru skyline over a lake (`Scene.svelte`, about
-  `min(78vh, 720px)` tall, unobstructed) with Vidhana Soudha, UB City, Namma
-  Metro and rain trees. Below it is a two-column row: the greeting on the left
-  (eyebrow with time and phase, a headline that depends on the phase and on
-  rush hour, such as "Filter coffee hour" or "Stuck in Silk Board traffic?")
-  and `TimeDial.svelte` on the right. Mobile stacks scene, greeting, dial.
-- **Sky engine:** `sky.ts` computes the real sun and moon position for
-  Bengaluru (IST), the phase, daylight and a `SkyPalette`, and exposes a
-  `sky` store plus a `weather` store from Open-Meteo. The dial has a time
-  scrubber, a ripple toggle for the lake, and a procedural WebAudio ambience
-  toggle (`ambience.ts`) that stays off until the visitor turns it on. The
-  scene shows live weather (rain and cloud) and city events from
-  `$sky.city`: Namma Metro running, rush hour, and Vidhana Soudha lit at
-  night. Clicking the auto-rickshaw plays an easter-egg honk. The home page
-  ends with a "Greetings from Bengaluru" postcard built from the same store.
-- **Tiles:** `Tile.svelte` draws Karnataka kolam and Mysore-silk motifs (sun,
-  moon, flower) that mark sections and the postcard stamp. Everything honors
-  `prefers-reduced-motion`.
-- **Inner pages:** `.page-head` ends in an Ilkal-saree temple border built
-  from token-coloured gradients (`--namma-ribbon` in `design.css`, reused by
-  the footer band). `.rows` get a soft wash and a green edge on hover,
-  `.card` has a rounded edge with an inner line, buttons and tags are pills,
-  and table headers are mono on `--surface-2`.
+- **Projection:** 2:1 dimetric with a half tile of 32px, defined only in
+  `iso.ts`: `sx = (x - y) * 32`, `sy = (x + y) * 16 - z * 32`. Coordinates in
+  multiples of 1/8 keep vertices on whole pixels.
+- **Light:** it comes from the upper right. A solid sets `--c` to one `--iso-*`
+  paint. Its top mixes in `--iso-sun`, its right face is the paint, and its left
+  face mixes in `--iso-shade`. Cast shadows are flat and short.
+- **Depth order:** boxes in a building are sorted once at load with a
+  separating-axis test and a topological sort. In the town, the order is ground,
+  column A, the tram, column B, so nothing is sorted at runtime.
+- **Buildings:** `buildings.ts` holds the eight buildings and their plots as
+  data, and `Art.svelte` draws one. `World.svelte` places them all.
+  `Building.svelte` (prop `id`) draws one alone, for the directory and for the
+  index page headers. Standalone figures move only on hover or focus.
+- **The learner:** the RL plot runs real tabular Q-learning (`gridworld.ts`,
+  drawn by `Gridboard.svelte`). It finds the shortest route in about a minute,
+  and then the goal moves. **Pause** stops all motion in the town. With
+  `prefers-reduced-motion`, the board shows the learned values and nothing moves.
+- **Raised UI:** things you can press have a hard side face going down and to the
+  left (the `--ext-*` shadow stacks). Hover raises them and pressing pushes them
+  into the board. Reading surfaces, rows and tables stay flat.
+- **Shell:** a sticky, solid top bar with 34px keys, a **Menu** button below
+  900px, and a footer that starts with a row of blocks. On section index pages
+  at 1000px and wider, the section's building stands on the `.page-head` rule.
+
+Don't add outlines, blurred shadows, gradients, or tilted text to this design,
+except for short names painted on the ground that also exist as flat text.
 
 ## Page patterns
 

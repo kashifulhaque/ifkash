@@ -1,0 +1,560 @@
+/* Isometric. The site as a small model town in 2:1 projection. Every solid
+   has the same three faces: a lit top, a mid right side, and a shaded left
+   side. UI uses the same rule: raised things have a hard, unblurred side
+   face, and pressing them pushes them into the board.
+
+   Daylight is the light theme and After hours is the dark theme. Token
+   blocks come first. Every other rule carries `html[data-design="isometric"]`
+   so it outranks scoped component styles in pages. */
+
+@import "@fontsource-variable/archivo/standard.css";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* ── Tokens: Daylight (light) ───────────────────────────────── */
+
+[data-design="isometric"] {
+  --bg: #e3ebe6;
+  --surface: #f4f8f5;
+  --surface-2: #d3dfd8;
+  --surface-ink: #13262b;
+
+  --ink: #13262b;
+  --ink-2: #33474b;
+  --ink-3: #4a5e61;
+  --ink-inverse: #f4f8f5;
+
+  --line: #c0cfc7;
+  --line-strong: #82978f;
+
+  --fjord: #b0341b;
+  --fjord-strong: #8a2612;
+  --fjord-wash: rgb(176 52 27 / 10%);
+  --falu: #d9482b;
+  --moss: #1d6957;
+  --moss-wash: rgb(29 105 87 / 13%);
+  --clay: #7d5200;
+  --danger: #a3271f;
+  --success: #1d6957;
+
+  --hover-wash: rgb(19 38 43 / 5%);
+  --press-wash: rgb(19 38 43 / 9%);
+  --scrim: rgb(19 38 43 / 38%);
+  --code-surface: #d3dfd8;
+  --shadow-color: rgb(19 38 43 / 30%);
+
+  --font-sans: "Archivo Variable", Archivo, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader Variable", "Newsreader", Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: "Archivo Variable", Archivo, ui-sans-serif, system-ui, sans-serif;
+
+  --radius-xs: 0px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+
+  /* Model paints. A solid sets --c to one of these, and its faces mix in
+     --iso-sun (top) or --iso-shade (left). */
+  --iso-coral: #e2603f;
+  --iso-gold: #eeb23c;
+  --iso-teal: #2f8f83;
+  --iso-cream: #ecdfc4;
+  --iso-slate: #6d8794;
+  --iso-ink: #2b444c;
+  --iso-leaf: #5c9a5a;
+  --iso-ground: #b4cdb4;
+  --iso-path: #dcd6c3;
+  --iso-water: #7dbcc6;
+  --iso-glass: #bfe0e2;
+  --iso-lamp: #f7e3a3;
+  --iso-sun: #fff6de;
+  --iso-shade: #1c3c56;
+  --iso-shadow: rgb(20 50 62 / 24%);
+
+  /* Side faces of raised UI. */
+  --iso-side: #a9bcb3;
+  --iso-side-deep: #8ea59a;
+}
+
+/* ── Tokens: After hours (dark) ─────────────────────────────── */
+
+[data-design="isometric"][data-theme="dark"] {
+  --bg: #0f1b26;
+  --surface: #22384b;
+  --surface-2: #0a141d;
+  --surface-ink: #eaf1ee;
+
+  --ink: #eaf1ee;
+  --ink-2: #bccbcf;
+  --ink-3: #9db0b7;
+  --ink-inverse: #0f1b26;
+
+  --line: #2b4154;
+  --line-strong: #567086;
+
+  --fjord: #ff9470;
+  --fjord-strong: #ffb498;
+  --fjord-wash: rgb(255 148 112 / 13%);
+  --falu: #ff7a52;
+  --moss: #6fcfae;
+  --moss-wash: rgb(111 207 174 / 14%);
+  --clay: #f5c35c;
+  --danger: #ff9d90;
+  --success: #6fcfae;
+
+  --hover-wash: rgb(234 241 238 / 6%);
+  --press-wash: rgb(234 241 238 / 10%);
+  --scrim: rgb(3 8 13 / 65%);
+  --code-surface: #0a141d;
+  --shadow-color: rgb(0 0 0 / 55%);
+
+  --iso-coral: #a9483f;
+  --iso-gold: #b08038;
+  --iso-teal: #28686e;
+  --iso-cream: #8d8c90;
+  --iso-slate: #47607a;
+  --iso-ink: #22384d;
+  --iso-leaf: #2f6458;
+  --iso-ground: #24454c;
+  --iso-path: #3e5563;
+  --iso-water: #1d4a66;
+  --iso-glass: #ffd27a;
+  --iso-lamp: #ffe2a0;
+  --iso-sun: #a8c6e8;
+  --iso-shade: #060f1c;
+  --iso-shadow: rgb(2 8 15 / 45%);
+
+  --iso-side: #47657f;
+  --iso-side-deep: #35506a;
+}
+
+/* ── Raised-surface shadow stacks ────────────────────────────── */
+/* Light comes from the upper right, so every side face runs down and to the
+   left. Each step is one unblurred 1px copy, which makes a mitred extrusion.
+   Colours are fixed in the stacks because they use --iso-side. */
+
+[data-design="isometric"] {
+  --ext-1: -1px 1px 0 var(--iso-side);
+  --ext-2: -1px 1px 0 var(--iso-side), -2px 2px 0 var(--iso-side);
+  --ext-3: -1px 1px 0 var(--iso-side), -2px 2px 0 var(--iso-side), -3px 3px 0 var(--iso-side);
+  --ext-4: -1px 1px 0 var(--iso-side), -2px 2px 0 var(--iso-side), -3px 3px 0 var(--iso-side),
+    -4px 4px 0 var(--iso-side);
+  --ext-5: -1px 1px 0 var(--iso-side), -2px 2px 0 var(--iso-side), -3px 3px 0 var(--iso-side),
+    -4px 4px 0 var(--iso-side), -5px 5px 0 var(--iso-side);
+  /* Recessed: a hole in the board, shaded on its top and right walls. */
+  --sunk: inset -1px 1px 0 var(--iso-side);
+  --press-ms: 60ms;
+}
+
+/* ── Base ───────────────────────────────────────────────────── */
+
+html[data-design="isometric"] {
+  scroll-padding-top: 76px;
+}
+html[data-design="isometric"] body {
+  font-feature-settings: normal;
+}
+/* No paper grain on the model board. */
+html[data-design="isometric"] body::after {
+  display: none;
+}
+html[data-design="isometric"] ::selection {
+  background: var(--iso-coral);
+  color: #1a0d08;
+}
+html[data-design="isometric"] :focus-visible {
+  outline: 2px solid var(--fjord);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+html[data-design="isometric"] kbd {
+  border-radius: var(--radius-xs);
+  border-bottom-width: 1px;
+  box-shadow: var(--ext-1);
+  font-family: var(--font-mono);
+}
+@media (max-width: 639px) {
+  html[data-design="isometric"] {
+    scroll-padding-top: 116px;
+  }
+}
+
+/* ── Type ───────────────────────────────────────────────────── */
+
+html[data-design="isometric"] :is(h1, h2, h3, h4, .page-title, .section-title, .display) {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-stretch: 115%;
+  letter-spacing: -0.02em;
+}
+html[data-design="isometric"] :is(h1, .page-title, .section-title, .display) {
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+html[data-design="isometric"] :is(h3, h4) {
+  font-stretch: 105%;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+}
+html[data-design="isometric"] :is(em.serif, .serif) {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 560;
+  letter-spacing: 0;
+}
+html[data-design="isometric"] :is(.eyebrow, .label) {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 560;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-3);
+}
+html[data-design="isometric"] .lead {
+  font-size: var(--text-md);
+  color: var(--ink-2);
+}
+html[data-design="isometric"] .breadcrumb {
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+html[data-design="isometric"] .dot {
+  border-radius: 0;
+  width: 0.45em;
+  height: 0.45em;
+  transform: rotate(45deg) skew(10deg, 10deg);
+}
+html[data-design="isometric"] .led {
+  border-radius: 0;
+}
+
+/* ── Page head: the rule is the board edge the building stands on ── */
+
+html[data-design="isometric"] .page-head {
+  gap: var(--s-3);
+  padding: var(--s-7) 0 var(--s-6);
+  border-bottom: 1px solid var(--line-strong);
+}
+html[data-design="isometric"] #main.has-fig .page-head {
+  min-height: 220px;
+  align-content: end;
+}
+@media (min-width: 1000px) {
+  html[data-design="isometric"] #main.has-fig .page-head {
+    padding-right: 290px;
+  }
+}
+
+/* ── Rows: flat, with a coral edge on hover ─────────────────── */
+
+html[data-design="isometric"] .rows {
+  border-top-color: var(--line);
+}
+html[data-design="isometric"] .rows > li,
+html[data-design="isometric"] .rows > .row {
+  transition: background-color var(--press-ms) ease-out, box-shadow var(--press-ms) ease-out;
+}
+html[data-design="isometric"] .rows > li:hover,
+html[data-design="isometric"] .rows > .row:hover,
+html[data-design="isometric"] .rows > li:focus-within {
+  background: var(--hover-wash);
+  box-shadow: inset 3px 0 0 var(--iso-coral);
+}
+
+/* ── Tags, cards ────────────────────────────────────────────── */
+
+html[data-design="isometric"] .tag {
+  height: 22px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+html[data-design="isometric"] .card {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+/* Cards you can press are raised; reading cards stay flat. */
+html[data-design="isometric"] :is(a.card, button.card) {
+  box-shadow: var(--ext-3);
+  transition: transform var(--press-ms) ease-out, box-shadow var(--press-ms) ease-out;
+}
+html[data-design="isometric"] :is(a.card, button.card):hover {
+  transform: translate(1px, -1px);
+  box-shadow: var(--ext-4);
+}
+html[data-design="isometric"] :is(a.card, button.card):active {
+  transform: translate(-3px, 3px);
+  box-shadow: none;
+}
+
+/* ── Buttons: extruded keys ─────────────────────────────────── */
+
+html[data-design="isometric"] .btn {
+  min-height: 40px;
+  margin: 0 2px 2px 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: var(--ext-2);
+  transition:
+    transform var(--press-ms) ease-out,
+    box-shadow var(--press-ms) ease-out,
+    background-color var(--press-ms) ease-out,
+    color var(--press-ms) ease-out;
+}
+html[data-design="isometric"] .btn:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  transform: translate(1px, -1px);
+  box-shadow: var(--ext-3);
+}
+html[data-design="isometric"] .btn:active:not(:disabled) {
+  transform: translate(-2px, 2px);
+  box-shadow: none;
+}
+html[data-design="isometric"] .btn:disabled {
+  box-shadow: none;
+  transform: translate(-2px, 2px);
+}
+
+/* Primary keys are coral, with a side face mixed darker from their own colour. */
+html[data-design="isometric"] :is(.btn-primary, .btn--primary, .btn--header) {
+  --side: color-mix(in srgb, var(--fjord) 55%, #000);
+  border-color: var(--fjord-strong);
+  background: var(--fjord);
+  color: var(--ink-inverse);
+  box-shadow: -1px 1px 0 var(--side), -2px 2px 0 var(--side);
+}
+html[data-design="isometric"] :is(.btn-primary, .btn--primary, .btn--header):hover:not(:disabled) {
+  border-color: var(--fjord-strong);
+  background: var(--fjord);
+  color: var(--ink-inverse);
+  box-shadow: -1px 1px 0 var(--side), -2px 2px 0 var(--side), -3px 3px 0 var(--side);
+}
+html[data-design="isometric"][data-theme="dark"] :is(.btn-primary, .btn--primary, .btn--header):hover:not(:disabled) {
+  color: var(--ink-inverse);
+}
+html[data-design="isometric"] :is(.btn-primary, .btn--primary, .btn--header):active:not(:disabled) {
+  box-shadow: none;
+}
+
+/* Ghost keys are flat: they are links, not objects. */
+html[data-design="isometric"] :is(.btn--ghost, .btn-ghost) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink-2);
+}
+html[data-design="isometric"] :is(.btn--ghost, .btn-ghost):hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--hover-wash);
+  color: var(--ink);
+  transform: none;
+  box-shadow: none;
+}
+html[data-design="isometric"] :is(.btn--ghost, .btn-ghost):active:not(:disabled) {
+  background: var(--press-wash);
+  transform: none;
+}
+html[data-design="isometric"] .link-arrow:hover {
+  color: var(--fjord);
+}
+
+/* ── Fields: recessed into the board ────────────────────────── */
+
+html[data-design="isometric"] :is(.field, .input-field) {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--sunk);
+}
+html[data-design="isometric"] :is(.field, .input-field):focus {
+  border-color: var(--fjord);
+  box-shadow: var(--sunk), 0 0 0 3px var(--fjord-wash);
+}
+
+/* ── Tables ─────────────────────────────────────────────────── */
+
+html[data-design="isometric"] :is(.prose, #main) table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+html[data-design="isometric"] :is(.prose, #main) table thead th {
+  background: var(--surface-2);
+  border-bottom: 2px solid var(--line-strong);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[data-design="isometric"] :is(.prose, #main) table :is(td, th) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Prose and code ─────────────────────────────────────────── */
+
+html[data-design="isometric"] pre {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--iso-teal);
+  border-radius: var(--radius-xs);
+  background: var(--code-surface);
+}
+html[data-design="isometric"] code {
+  border-radius: var(--radius-xs);
+}
+html[data-design="isometric"] .prose :is(h2, h3) {
+  margin-top: 1.6em;
+}
+html[data-design="isometric"] .prose blockquote {
+  border-left: 3px solid var(--iso-coral);
+}
+
+/* ── Detail pages ───────────────────────────────────────────── */
+
+html[data-design="isometric"] .detail .facts {
+  padding-left: var(--s-4);
+  border-left: 1px solid var(--line-strong);
+}
+html[data-design="isometric"] .detail .facts dt {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-design="isometric"] * {
+    scroll-behavior: auto;
+  }
+}
+
+html[data-design="isometric"] .page-head + .rows {
+  border-top: 0;
+}
+
+/* ── Roadmap: progress meters are slabs with a front face ───── */
+
+html[data-design="isometric"][data-design] :is(.progress-bar, .meter-track, .module-track) {
+  height: 8px;
+  background: var(--surface-2);
+  box-shadow: var(--sunk);
+}
+html[data-design="isometric"][data-design] .module-track {
+  height: 6px;
+}
+html[data-design="isometric"][data-design] :is(.progress-fill, .meter-fill, .module-fill) {
+  background: var(--ink-3);
+  box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--ink-3) 60%, #000);
+}
+html[data-design="isometric"][data-design] :is(.progress-fill, .meter li.complete .meter-fill, .module-progress.complete .module-fill) {
+  background: var(--moss);
+  box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--moss) 60%, #000);
+}
+html[data-design="isometric"][data-design] :is(.progress-count, .progress-pct, .meter-n) {
+  font-family: var(--font-mono);
+}
+html[data-design="isometric"][data-design] .chip {
+  border-radius: var(--radius-xs);
+}
+
+/* ── Floating layers: popovers and dialogs are raised slabs ─── */
+
+html[data-design="isometric"][data-design] :is(.weather-panel, .deck, .agent-panel) {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--ext-4);
+}
+html[data-design="isometric"][data-design] .deck {
+  margin-right: 4px;
+}
+html[data-design="isometric"][data-design] :is(.weather-panel h2, .deck h2, .agent-title) {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-stretch: 108%;
+}
+@media (max-width: 639px) {
+  /* The bar is two rows on phones, so the weather panel sits below both. */
+  html[data-design="isometric"][data-design] .weather-panel {
+    top: 112px;
+    right: calc(var(--gutter) + 4px);
+  }
+}
+
+/* Ask button: a raised key in the corner of the board. */
+html[data-design="isometric"][data-design] .agent-fab {
+  height: 44px;
+  right: calc(var(--s-5) + 3px);
+  padding: 0 var(--s-4) 0 var(--s-3);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: var(--ext-3);
+  transition: transform var(--press-ms) ease-out, box-shadow var(--press-ms) ease-out;
+}
+html[data-design="isometric"][data-design] .agent-fab:hover {
+  border-color: var(--line-strong);
+  transform: translate(1px, -1px);
+  box-shadow: var(--ext-4);
+}
+html[data-design="isometric"][data-design] .agent-fab:active,
+html[data-design="isometric"][data-design] .agent-fab.active {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+  transform: translate(-3px, 3px);
+  box-shadow: none;
+}
+html[data-design="isometric"][data-design] .agent-panel {
+  right: calc(var(--s-5) + 4px);
+  bottom: calc(var(--s-5) + 44px + var(--s-4));
+}
+html[data-design="isometric"][data-design] .nav-pill {
+  border-radius: var(--radius-xs);
+  border-color: var(--line-strong);
+}
+html[data-design="isometric"][data-design] .agent-send-btn {
+  border-color: var(--fjord-strong);
+  border-radius: var(--radius-sm);
+  background: var(--fjord);
+  color: var(--ink-inverse);
+  box-shadow: -1px 1px 0 color-mix(in srgb, var(--fjord) 55%, #000), -2px 2px 0 color-mix(in srgb, var(--fjord) 55%, #000);
+  transition: transform var(--press-ms) ease-out, box-shadow var(--press-ms) ease-out;
+}
+html[data-design="isometric"][data-design] .agent-send-btn:hover:not(:disabled) {
+  border-color: var(--fjord-strong);
+  background: var(--fjord);
+  transform: translate(1px, -1px);
+}
+html[data-design="isometric"][data-design] .agent-send-btn:active:not(:disabled) {
+  transform: translate(-2px, 2px);
+  box-shadow: none;
+}
+
+@media (max-width: 640px) {
+  html[data-design="isometric"][data-design] .agent-panel {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-width: 1px 0 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  html[data-design="isometric"][data-design] .agent-fab {
+    right: calc(var(--s-4) + 3px);
+    bottom: var(--s-4);
+  }
+}
+html[data-design="isometric"][data-design] .agent-btn-load {
+  border-radius: var(--radius-sm);
+  box-shadow: var(--ext-2);
+}
